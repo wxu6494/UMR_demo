@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>README.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="%E6%8C%87%E6%A0%87%E8%B7%AF%E7%94%B1%E7%B3%BB%E7%BB%9F-metric-routing-system">指标路由系统 (Metric Routing System)</h1>
+<blockquote>
+<p>基于指标路由的动态竞品对比系统：用数据库配置替代硬编码 SQL，通过策略模式生成动态 SQL，并可选执行查询。</p>
+</blockquote>
+<h2 id="%E7%9B%AE%E5%BD%95">目录</h2>
+<ul>
+<li><a href="#1-%E9%A1%B9%E7%9B%AE%E8%A6%81%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98">1. 项目要解决什么问题</a></li>
+<li><a href="#2-%E4%B8%80%E5%BC%A0%E5%9B%BE%E7%9C%8B%E6%87%82%E6%95%B4%E4%BD%93%E5%85%B3%E7%B3%BB">2. 一张图看懂整体关系</a></li>
+<li><a href="#3-%E8%AF%B7%E6%B1%82%E6%89%A7%E8%A1%8C%E5%85%A8%E9%93%BE%E8%B7%AF%E6%97%B6%E5%BA%8F%E5%9B%BE">3. 请求执行全链路（时序图）</a></li>
+<li><a href="#4-%E6%95%B0%E6%8D%AE%E6%A8%A1%E5%9E%8Ber-%E5%9B%BE--%E9%85%8D%E7%BD%AE%E8%A7%A3%E9%87%8A">4. 数据模型（ER 图 + 配置解释）</a></li>
+<li><a href="#5-%E9%A1%B9%E7%9B%AE%E7%BB%93%E6%9E%84">5. 项目结构</a></li>
+<li><a href="#6-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">6. 快速开始</a></li>
+<li><a href="#7-api-%E8%AF%B4%E6%98%8E">7. API 说明</a></li>
+<li><a href="#8-%E9%80%90%E6%96%87%E4%BB%B6%E9%80%90%E7%B1%BB%E8%AF%B4%E6%98%8E%E6%A0%B8%E5%BF%83">8. 逐文件/逐类说明（核心）</a></li>
+<li><a href="#9-%E6%89%A9%E5%B1%95%E6%8C%87%E5%8D%97">9. 扩展指南</a></li>
+<li><a href="#10-%E6%8A%80%E6%9C%AF%E6%A0%88%E4%B8%8E%E4%BE%9D%E8%B5%96">10. 技术栈与依赖</a></li>
+</ul>
+<hr>
+<h2 id="1-%E9%A1%B9%E7%9B%AE%E8%A6%81%E8%A7%A3%E5%86%B3%E4%BB%80%E4%B9%88%E9%97%AE%E9%A2%98">1. 项目要解决什么问题</h2>
+<p>这个系统的核心诉求是：</p>
+<ul>
+<li>以前：每个指标、每个来源、每种对比方式都要手写/复制一大段 SQL，维护困难。</li>
+<li>现在：把“指标是什么 / 去哪张表取 / 从 JSON 哪个路径取 / 股票代码与时间如何转换”都放到数据库配置表里；代码只负责根据配置拼出 SQL。</li>
+</ul>
+<p>对比维度（AnalysisType）：</p>
+<ul>
+<li><strong>准确性（ACCURACY）</strong>：比较各来源的数值是否在阈值内一致（$|v_1-v_2| \le threshold$）。</li>
+<li><strong>全面性（COMPLETENESS）</strong>：比较各来源的数据量（记录数）与字段覆盖（JSON 长度统计）。</li>
+<li><strong>时效性（TIMELINESS）</strong>：比较各来源数据抓取/更新时间差（秒级）。</li>
+</ul>
+<hr>
+<h2 id="2-%E4%B8%80%E5%BC%A0%E5%9B%BE%E7%9C%8B%E6%87%82%E6%95%B4%E4%BD%93%E5%85%B3%E7%B3%BB">2. 一张图看懂整体关系</h2>
+<h3 id="21-%E7%BB%84%E4%BB%B6%E4%BE%9D%E8%B5%96%E5%9B%BEmermaid">2.1 组件依赖图（Mermaid）</h3>
+<pre><code class="language-mermaid"><div class="mermaid">flowchart TB
+  subgraph Controller
+    AC[AnalysisController]
+    HC[HealthController]
+  end
+
+  subgraph Service
+    AS[AnalysisService]
+  end
+
+  subgraph Builder
+    SBS[SqlBuilderService]
+    SBI[SqlBuildStrategy]
+    BSB[BaseSqlBuilder]
+    ACC[AccuracySqlStrategy]
+    COM[CompletenessSqlStrategy]
+    TIM[TimelinessSqlStrategy]
+  end
+
+  subgraph Repository
+    MDR[MetricDefRepository]
+    MSMR[MetricSourceMapRepository]
+    ATR[AnalysisTaskRepository]
+  end
+
+  subgraph Entity
+    MD[MetricDef]
+    MSM[MetricSourceMap]
+    AT[AnalysisTask]
+  end
+
+  DB[(MySQL: umr_demo)]
+
+  AC --> AS
+  HC --> AC
+
+  AS --> SBS
+  AS --> ATR
+  AS --> DB
+
+  SBS --> MDR
+  SBS --> MSMR
+  SBS --> SBI
+
+  ACC -- implements --> SBI
+  COM -- implements --> SBI
+  TIM -- implements --> SBI
+
+  ACC -- extends --> BSB
+  COM -- extends --> BSB
+  TIM -- extends --> BSB
+
+  MDR --> DB
+  MSMR --> DB
+  ATR --> DB
+
+  MD --> DB
+  MSM --> DB
+  AT --> DB
+</div></code></pre>
+<h3 id="22-%E9%85%8D%E7%BD%AE%E9%A9%B1%E5%8A%A8%E7%9A%84%E5%85%B3%E9%94%AE%E7%82%B9">2.2 “配置驱动”的关键点</h3>
+<ul>
+<li><code>metric_def</code>：定义“我们要对比什么”（阈值、数据类型、支持哪些分析类型）。</li>
+<li><code>metric_source_map</code>：定义“每个来源去哪里取”（表名、JSON 路径、代码/时间转换规则）。</li>
+<li>策略类只负责“怎么拼 SQL”，不写死任何来源字段差异。</li>
+</ul>
+<hr>
+<h2 id="3-%E8%AF%B7%E6%B1%82%E6%89%A7%E8%A1%8C%E5%85%A8%E9%93%BE%E8%B7%AF%E6%97%B6%E5%BA%8F%E5%9B%BE">3. 请求执行全链路（时序图）</h2>
+<p>以 <code>POST /api/analysis/execute</code> 为例：</p>
+<pre><code class="language-mermaid"><div class="mermaid">sequenceDiagram
+  participant U as User/Client
+  participant C as AnalysisController
+  participant S as AnalysisService
+  participant B as SqlBuilderService
+  participant R1 as MetricDefRepository
+  participant R2 as MetricSourceMapRepository
+  participant STR as Strategy(Accuracy/Completeness/Timeliness)
+  participant DB as MySQL
+
+  U->>C: POST /api/analysis/execute (metricCode, analysisType, sources...)
+  C->>S: analyze(SqlBuildRequest)
+  S->>DB: INSERT analysis_task(status=RUNNING)
+  S->>B: build(request)
+  B->>R1: findActiveByCode(metricCode)
+  R1->>DB: SELECT metric_def
+  B->>R2: findByMetricCodeAndSources(metricCode, sources)
+  R2->>DB: SELECT metric_source_map
+  B->>STR: strategy.build(request, metricDef, sourceMaps)
+  STR-->>B: SqlBuildResult(sql)
+  B-->>S: SqlBuildResult
+  S->>DB: queryForList(sql)
+  DB-->>S: rows
+  S->>DB: UPDATE analysis_task(status=SUCCESS, summary...)
+  S-->>C: {success, sql, data, summary}
+  C-->>U: JSON response
+</div></code></pre>
+<blockquote>
+<p><code>POST /api/analysis/generate-sql</code> 走同样链路，只是不执行 <code>jdbcTemplate.queryForList</code>。</p>
+</blockquote>
+<hr>
+<h2 id="4-%E6%95%B0%E6%8D%AE%E6%A8%A1%E5%9E%8Ber-%E5%9B%BE--%E9%85%8D%E7%BD%AE%E8%A7%A3%E9%87%8A">4. 数据模型（ER 图 + 配置解释）</h2>
+<h3 id="41-er-%E5%9B%BEmermaid">4.1 ER 图（Mermaid）</h3>
+<pre><code class="language-mermaid"><div class="mermaid">erDiagram
+  METRIC_DEF {
+    varchar metric_code PK
+    varchar metric_name
+    varchar metric_desc
+    varchar data_type
+    decimal threshold
+    varchar analysis_types
+    tinyint status
+    timestamp created_at
+    timestamp updated_at
+  }
+
+  METRIC_SOURCE_MAP {
+    int id PK
+    varchar metric_code
+    varchar source_code
+    varchar source_name
+    varchar table_name
+    varchar field_path
+    varchar code_transform
+    varchar time_transform
+    varchar filter_condition
+    int priority
+    tinyint status
+    timestamp created_at
+    timestamp updated_at
+  }
+
+  ANALYSIS_TASK {
+    bigint id PK
+    varchar task_name
+    varchar metric_code
+    varchar analysis_type
+    varchar sources
+    text generated_sql
+    varchar status
+    text result_summary
+    text error_message
+    timestamp start_time
+    timestamp end_time
+    timestamp created_at
+  }
+
+  METRIC_DEF ||--o{ METRIC_SOURCE_MAP : "metric_code"
+  METRIC_DEF ||--o{ ANALYSIS_TASK : "metric_code"
+</div></code></pre>
+<h3 id="42-%E9%85%8D%E7%BD%AE%E5%AD%97%E6%AE%B5%E6%80%8E%E4%B9%88%E5%8F%82%E4%B8%8E-sql-%E7%94%9F%E6%88%90">4.2 配置字段怎么参与 SQL 生成</h3>
+<ul>
+<li>
+<p><code>metric_def.threshold</code>：准确性对比用的容忍阈值。</p>
+</li>
+<li>
+<p><code>metric_def.data_type</code>：决定 <code>JSON_EXTRACT</code> 后 cast 的类型（decimal/integer/string）。</p>
+</li>
+<li>
+<p><code>metric_def.analysis_types</code>：控制指标支持哪些策略（<code>SqlBuilderService</code> 会校验）。</p>
+</li>
+<li>
+<p><code>metric_source_map.table_name</code>：数据在哪张表（如 <code>quote</code>、<code>longhu</code>）。</p>
+</li>
+<li>
+<p><code>metric_source_map.field_path</code>：JSON 路径（如 <code>$.high</code>）。特殊值 <code>*</code> 表示整表统计（用于全面性）。</p>
+</li>
+<li>
+<p><code>metric_source_map.code_transform</code>：股票代码统一表达式（如 <code>REPLACE(stock_code, &quot;/&quot;, &quot;.&quot;)</code>）。</p>
+</li>
+<li>
+<p><code>metric_source_map.time_transform</code>：时间字段统一表达式（如 <code>CONVERT_TZ(ctime, ... )</code>）。</p>
+</li>
+</ul>
+<hr>
+<h2 id="5-%E9%A1%B9%E7%9B%AE%E7%BB%93%E6%9E%84">5. 项目结构</h2>
+<pre class="hljs"><code><div>UMR_demo/
+├── pom.xml
+├── README.md
+└── src/
+    └── main/
+        ├── java/com/ths/umr/
+        │   ├── MetricRoutingApplication.java
+        │   ├── builder/
+        │   │   ├── BaseSqlBuilder.java
+        │   │   ├── SqlBuildStrategy.java
+        │   │   ├── SqlBuilderService.java
+        │   │   └── strategy/
+        │   │       ├── AccuracySqlStrategy.java
+        │   │       ├── CompletenessSqlStrategy.java
+        │   │       └── TimelinessSqlStrategy.java
+        │   ├── controller/
+        │   │   ├── AnalysisController.java
+        │   │   └── HealthController.java
+        │   ├── dto/
+        │   │   ├── SqlBuildRequest.java
+        │   │   └── SqlBuildResult.java
+        │   ├── entity/
+        │   │   ├── AnalysisTask.java
+        │   │   ├── MetricDef.java
+        │   │   └── MetricSourceMap.java
+        │   ├── enums/
+        │   │   └── AnalysisType.java
+        │   ├── repository/
+        │   │   ├── AnalysisTaskRepository.java
+        │   │   ├── MetricDefRepository.java
+        │   │   └── MetricSourceMapRepository.java
+        │   └── service/
+        │       └── AnalysisService.java
+        └── resources/
+            ├── application.yml
+            └── db/init.sql
+</div></code></pre>
+<hr>
+<h2 id="6-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">6. 快速开始</h2>
+<h3 id="61-%E5%88%9D%E5%A7%8B%E5%8C%96%E6%95%B0%E6%8D%AE%E5%BA%93">6.1 初始化数据库</h3>
+<pre class="hljs"><code><div>mysql -u root -p &lt; src/main/resources/db/init.sql
+</div></code></pre>
+<h3 id="62-%E4%BF%AE%E6%94%B9%E6%95%B0%E6%8D%AE%E5%BA%93%E8%BF%9E%E6%8E%A5">6.2 修改数据库连接</h3>
+<p>编辑 <code>src/main/resources/application.yml</code>：</p>
+<pre class="hljs"><code><div><span class="hljs-attr">spring:</span>
+  <span class="hljs-attr">datasource:</span>
+    <span class="hljs-attr">url:</span> <span class="hljs-string">jdbc:mysql://localhost:3306/umr_demo?useUnicode=true&amp;characterEncoding=utf8&amp;serverTimezone=Asia/Shanghai&amp;useSSL=false</span>
+    <span class="hljs-attr">username:</span> <span class="hljs-string">root</span>
+    <span class="hljs-attr">password:</span> <span class="hljs-string">你的密码</span>
+</div></code></pre>
+<h3 id="63-%E5%90%AF%E5%8A%A8">6.3 启动</h3>
+<pre class="hljs"><code><div>mvn spring-boot:run
+</div></code></pre>
+<p>访问：<code>http://localhost:8080/</code>（会显示接口清单）</p>
+<hr>
+<h2 id="7-api-%E8%AF%B4%E6%98%8E">7. API 说明</h2>
+<h3 id="71-%E4%BB%85%E7%94%9F%E6%88%90-sql%E4%B8%8D%E6%89%A7%E8%A1%8C">7.1 仅生成 SQL（不执行）</h3>
+<pre class="hljs"><code><div><span class="hljs-attribute">POST /api/analysis/generate-sql
+Content-Type</span>: application/json
+
+<span class="json">{
+  <span class="hljs-attr">"metricCode"</span>: <span class="hljs-string">"price_high"</span>,
+  <span class="hljs-attr">"analysisType"</span>: <span class="hljs-string">"ACCURACY"</span>,
+  <span class="hljs-attr">"sources"</span>: [<span class="hljs-string">"nasdaq"</span>, <span class="hljs-string">"ainvest"</span>, <span class="hljs-string">"yahoo"</span>],
+  <span class="hljs-attr">"dateRange"</span>: <span class="hljs-string">"LATEST"</span>,
+  <span class="hljs-attr">"days"</span>: <span class="hljs-number">10</span>,
+  <span class="hljs-attr">"onlyDiff"</span>: <span class="hljs-literal">false</span>
+}
+</span></div></code></pre>
+<h3 id="72-%E6%89%A7%E8%A1%8C%E5%88%86%E6%9E%90%E7%94%9F%E6%88%90-sql--%E6%89%A7%E8%A1%8C%E6%9F%A5%E8%AF%A2--%E8%AE%B0%E5%BD%95%E4%BB%BB%E5%8A%A1">7.2 执行分析（生成 SQL + 执行查询 + 记录任务）</h3>
+<pre class="hljs"><code><div><span class="hljs-attribute">POST /api/analysis/execute
+Content-Type</span>: application/json
+
+<span class="json">{
+  <span class="hljs-attr">"metricCode"</span>: <span class="hljs-string">"price_high"</span>,
+  <span class="hljs-attr">"analysisType"</span>: <span class="hljs-string">"ACCURACY"</span>,
+  <span class="hljs-attr">"sources"</span>: [<span class="hljs-string">"nasdaq"</span>, <span class="hljs-string">"ainvest"</span>, <span class="hljs-string">"yahoo"</span>],
+  <span class="hljs-attr">"dateRange"</span>: <span class="hljs-string">"LATEST"</span>,
+  <span class="hljs-attr">"days"</span>: <span class="hljs-number">10</span>,
+  <span class="hljs-attr">"onlyDiff"</span>: <span class="hljs-literal">false</span>
+}
+</span></div></code></pre>
+<h3 id="73-%E5%85%B6%E4%BB%96%E6%8E%A5%E5%8F%A3">7.3 其他接口</h3>
+<ul>
+<li><code>GET /api/analysis/metrics</code>：获取指标列表（来自 <code>metric_def</code>）。</li>
+<li><code>GET /api/analysis/metrics/{metricCode}/sources</code>：获取该指标支持的数据源列表（来自 <code>metric_source_map</code>）。</li>
+<li><code>GET /api/analysis/types</code>：获取三种分析类型。</li>
+<li>快捷接口：
+<ul>
+<li><code>GET /api/analysis/accuracy?metric=...&amp;sources=s1,s2</code></li>
+<li><code>GET /api/analysis/completeness?metric=...&amp;sources=s1,s2&amp;days=10</code></li>
+<li><code>GET /api/analysis/timeliness?metric=...&amp;sources=s1,s2</code></li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="8-%E9%80%90%E6%96%87%E4%BB%B6%E9%80%90%E7%B1%BB%E8%AF%B4%E6%98%8E%E6%A0%B8%E5%BF%83">8. 逐文件/逐类说明（核心）</h2>
+<blockquote>
+<p>这一节按“入口 → 接口层 → 业务层 → 构建层 → 数据层”的顺序，逐个文件说明它在整个系统里做什么、依赖谁、输出什么。</p>
+</blockquote>
+<h3 id="81-%E5%90%AF%E5%8A%A8%E5%85%A5%E5%8F%A3">8.1 启动入口</h3>
+<h4 id="metricroutingapplicationjava"><code>MetricRoutingApplication.java</code></h4>
+<ul>
+<li>职责：Spring Boot 启动类。</li>
+<li>关键点：<code>@SpringBootApplication</code> 触发组件扫描，保证 Controller/Service/Repository/Strategy 都能被注入。</li>
+</ul>
+<hr>
+<h3 id="82-controller-%E5%B1%82http-%E6%8E%A5%E5%8F%A3">8.2 Controller 层（HTTP 接口）</h3>
+<h4 id="controllerhealthcontrollerjava"><code>controller/HealthController.java</code></h4>
+<ul>
+<li>职责：健康检查与首页接口。</li>
+<li>提供：
+<ul>
+<li><code>GET /</code>：返回项目基本信息 + 常用端点列表（用于快速验证服务是否启动）。</li>
+<li><code>GET /health</code>：返回 <code>{status: UP}</code>（便于探活）。</li>
+</ul>
+</li>
+</ul>
+<h4 id="controlleranalysiscontrollerjava"><code>controller/AnalysisController.java</code></h4>
+<ul>
+<li>职责：分析相关 API 的入口，将请求体转换成 <code>SqlBuildRequest</code>，交给 <code>AnalysisService</code>。</li>
+<li>主要接口：
+<ul>
+<li><code>POST /api/analysis/generate-sql</code>：仅生成 SQL。</li>
+<li><code>POST /api/analysis/execute</code>：生成 SQL 并执行查询，返回数据与摘要。</li>
+<li><code>GET /api/analysis/metrics</code>：指标列表。</li>
+<li><code>GET /api/analysis/metrics/{metricCode}/sources</code>：指标可用来源。</li>
+<li><code>GET /api/analysis/types</code>：分析类型列表。</li>
+</ul>
+</li>
+<li>重要细节：
+<ul>
+<li>Controller 入参里 <code>analysisType</code> 是字符串（如 <code>ACCURACY</code>），会通过 <code>AnalysisType.fromCode()</code> 转为枚举。</li>
+<li>默认值：<code>dateRange=LATEST</code>、<code>days=10</code>。</li>
+<li><code>AnalysisRequest</code> 是一个内嵌 DTO，仅用于 Controller 接收 JSON 请求体。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="83-service-%E5%B1%82%E4%B8%9A%E5%8A%A1%E7%BC%96%E6%8E%92--%E4%BB%BB%E5%8A%A1%E8%AE%B0%E5%BD%95--%E5%8F%AF%E9%80%89%E6%89%A7%E8%A1%8C">8.3 Service 层（业务编排 + 任务记录 + 可选执行）</h3>
+<h4 id="serviceanalysisservicejava"><code>service/AnalysisService.java</code></h4>
+<ul>
+<li>
+<p>职责：</p>
+<ol>
+<li>创建 <code>analysis_task</code> 任务记录（RUNNING）；</li>
+<li>调用 <code>SqlBuilderService</code> 生成 SQL；</li>
+<li>使用 <code>JdbcTemplate</code> 执行 SQL（仅 <code>analyze</code>）；</li>
+<li>生成摘要并更新任务记录（SUCCESS/FAILED）；</li>
+<li>组装 Controller 返回的响应 JSON。</li>
+</ol>
+</li>
+<li>
+<p>关键依赖：</p>
+<ul>
+<li><code>SqlBuilderService</code>：生成 SQL。</li>
+<li><code>AnalysisTaskRepository</code>：保存任务记录。</li>
+<li><code>JdbcTemplate</code>：执行动态 SQL 并返回 <code>List&lt;Map&lt;String,Object&gt;&gt;</code>。</li>
+</ul>
+</li>
+<li>
+<p>关键方法：</p>
+<ul>
+<li><code>analyze(SqlBuildRequest)</code>：端到端执行。</li>
+<li><code>generateSql(SqlBuildRequest)</code>：只生成 SQL。</li>
+<li><code>generateSummary(AnalysisType, data)</code>：根据类型生成摘要，目前对 ACCURACY 做了“一致率”统计。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="84-builder-%E5%B1%82%E6%A0%B8%E5%BF%83%E9%85%8D%E7%BD%AE%E9%A9%B1%E5%8A%A8--%E7%AD%96%E7%95%A5%E6%A8%A1%E5%BC%8F">8.4 Builder 层（核心：配置驱动 + 策略模式）</h3>
+<h4 id="buildersqlbuildstrategyjava"><code>builder/SqlBuildStrategy.java</code></h4>
+<ul>
+<li>职责：定义“一个策略应该长什么样”。</li>
+<li>核心方法：
+<ul>
+<li><code>AnalysisType getSupportedType()</code>：声明支持的分析类型。</li>
+<li><code>SqlBuildResult build(request, metricDef, sourceMaps)</code>：生成 SQL。</li>
+</ul>
+</li>
+<li>默认方法：<code>supports(request)</code>：用于判断策略是否能处理该请求。</li>
+</ul>
+<h4 id="builderbasesqlbuilderjava"><code>builder/BaseSqlBuilder.java</code></h4>
+<ul>
+<li>职责：策略公共工具类，负责生成可复用的 SQL 片段。</li>
+<li>典型能力：
+<ul>
+<li><code>buildDateFilter(dateRange, days, table)</code>：
+<ul>
+<li><code>LATEST</code>：选取近 N 天内的最大 <code>end_date</code>。</li>
+<li>否则：返回 <code>DATE_SUB(CURDATE(), INTERVAL N DAY)</code>（当前实现偏“近 N 天”，具体用法由策略决定）。</li>
+</ul>
+</li>
+<li><code>buildSourceFilter(sourceMaps)</code>：拼 <code>IN ('a','b')</code> 的来源列表（来自配置表，而不是请求体）。</li>
+<li><code>buildStockCodeCase(sourceMaps)</code>：按来源拼 <code>CASE WHEN ... THEN &lt;code_transform&gt; ELSE stock_code END</code>。</li>
+<li><code>buildJsonExtractCase(sourceMaps, dataType)</code>：按来源拼 <code>CASE WHEN ... THEN JSON_EXTRACT(...) END</code>，并按数据类型做 <code>CAST/ROUND</code>。</li>
+<li><code>compressSql(sql)</code>：将 SQL 压缩为单行（便于传输、日志）。</li>
+</ul>
+</li>
+</ul>
+<h4 id="buildersqlbuilderservicejava%E8%B7%AF%E7%94%B1%E4%B8%AD%E5%BF%83"><code>builder/SqlBuilderService.java</code>（路由中心）</h4>
+<ul>
+<li>
+<p>职责：把“请求”路由到正确的策略，并提供必要的元数据（指标定义 + 来源映射）。</p>
+</li>
+<li>
+<p>主要步骤：</p>
+<ol>
+<li><code>validateRequest()</code>：校验 <code>metricCode / analysisType / sources</code>。</li>
+<li><code>MetricDefRepository.findActiveByCode()</code>：获取启用的指标定义。</li>
+<li><code>metricDef.supportsAnalysisType()</code>：校验该指标是否支持该分析类型。</li>
+<li><code>MetricSourceMapRepository.findByMetricCodeAndSources()</code>：获取参与对比的来源映射。</li>
+<li><code>strategyMap.get(analysisTypeCode)</code>：拿到对应策略。</li>
+<li><code>strategy.build(...)</code>：生成 SQL。</li>
+</ol>
+</li>
+<li>
+<p>初始化：<code>@PostConstruct init()</code> 会把 Spring 注入的所有策略注册进 <code>strategyMap</code>。</p>
+</li>
+</ul>
+<hr>
+<h3 id="85-strategy-%E5%B1%82%E6%8C%89%E5%88%86%E6%9E%90%E7%B1%BB%E5%9E%8B%E7%94%9F%E6%88%90-sql">8.5 Strategy 层（按分析类型生成 SQL）</h3>
+<h4 id="builderstrategyaccuracysqlstrategyjava%E5%87%86%E7%A1%AE%E6%80%A7"><code>builder/strategy/AccuracySqlStrategy.java</code>（准确性）</h4>
+<ul>
+<li>职责：生成“数值一致性对比”SQL。</li>
+<li>关键思想：
+<ul>
+<li>先把同一 <code>stock_code + end_date</code> 下不同来源的 <code>val</code> 行转列（<code>MAX(CASE WHEN source=... THEN val END)</code>）。</li>
+<li>再生成两两对比列（<code>ABS(v1 - v2) &lt;= threshold</code>）。</li>
+<li>最后生成总体 <code>check_status</code>：任意一对来源满足阈值即认为一致（当前实现是 OR 逻辑）。</li>
+</ul>
+</li>
+<li>输入：
+<ul>
+<li><code>metricDef.threshold</code>：阈值。</li>
+<li><code>metric_source_map.field_path</code>：从 <code>detail_data</code> 中取值。</li>
+<li><code>metric_source_map.code_transform</code>：统一股票代码。</li>
+<li><code>request.onlyDiff=true</code>：追加 <code>WHERE check_status = 0</code> 只返回差异。</li>
+</ul>
+</li>
+</ul>
+<h4 id="builderstrategycompletenesssqlstrategyjava%E5%85%A8%E9%9D%A2%E6%80%A7"><code>builder/strategy/CompletenessSqlStrategy.java</code>（全面性）</h4>
+<ul>
+<li>职责：生成“数据覆盖度/数据量”SQL。</li>
+<li>核心指标：
+<ul>
+<li><code>record_count = COUNT(*)</code>：每天每来源数据条数。</li>
+<li><code>detail_data_count = SUM(JSON_LENGTH(detail_data))</code>：每天每来源 JSON 字段总量（粗略衡量字段覆盖）。</li>
+</ul>
+</li>
+<li>输出：按 <code>end_date</code> 行转列输出每个来源的 <code>xxx_record_count</code> 与 <code>xxx_detail_count</code>。</li>
+</ul>
+<h4 id="builderstrategytimelinesssqlstrategyjava%E6%97%B6%E6%95%88%E6%80%A7"><code>builder/strategy/TimelinessSqlStrategy.java</code>（时效性）</h4>
+<ul>
+<li>职责：生成“更新时间差”SQL。</li>
+<li>关键思想：
+<ul>
+<li>每个来源先生成 <code>xxx_time = MAX(CASE WHEN source=... THEN &lt;time_expr&gt; END)</code>。</li>
+<li>再以第一个来源为基准计算差：<code>TIMESTAMPDIFF(SECOND, baseTime, otherTime)</code>。</li>
+<li>只对比最新的 <code>end_date</code>（通过子查询取 <code>MAX(end_date)</code>）。</li>
+</ul>
+</li>
+<li>输入：
+<ul>
+<li><code>metric_source_map.time_transform</code> 可对不同来源时间字段进行转换。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="86-dto-%E5%B1%82%E8%AF%B7%E6%B1%82%E8%BF%94%E5%9B%9E%E6%A8%A1%E5%9E%8B">8.6 DTO 层（请求/返回模型）</h3>
+<h4 id="dtosqlbuildrequestjava"><code>dto/SqlBuildRequest.java</code></h4>
+<ul>
+<li>职责：统一承载“生成 SQL 需要的所有参数”。</li>
+<li>字段：<code>metricCode / analysisType / sources / dateRange / days / onlyDiff / stockCodes(预留)</code>。</li>
+<li>工厂方法：
+<ul>
+<li><code>accuracy(metricCode, sources)</code></li>
+<li><code>completeness(metricCode, sources)</code></li>
+<li><code>timeliness(metricCode, sources)</code></li>
+</ul>
+</li>
+</ul>
+<h4 id="dtosqlbuildresultjava"><code>dto/SqlBuildResult.java</code></h4>
+<ul>
+<li>职责：承载 SQL 生成结果（成功/失败 + SQL + 元信息）。</li>
+<li>关键字段：
+<ul>
+<li><code>sql</code>：压缩 SQL（用于执行与传输）。</li>
+<li><code>formattedSql</code>：格式化 SQL（用于展示/调试）。</li>
+<li><code>errorMessage</code>：失败原因。</li>
+<li><code>withMeta(...)</code>：补充 <code>analysisType / metricCode / tableName / sourceCount</code>。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="87-enum-%E5%B1%82">8.7 Enum 层</h3>
+<h4 id="enumsanalysistypejava"><code>enums/AnalysisType.java</code></h4>
+<ul>
+<li>职责：定义并约束三种分析类型。</li>
+<li><code>fromCode(String)</code>：把字符串（如 <code>ACCURACY</code>）转成枚举，Controller 会使用它。</li>
+</ul>
+<hr>
+<h3 id="88-entity-%E5%B1%82jpa-%E6%98%A0%E5%B0%84%E6%95%B0%E6%8D%AE%E5%BA%93%E8%A1%A8">8.8 Entity 层（JPA 映射数据库表）</h3>
+<h4 id="entitymetricdefjava"><code>entity/MetricDef.java</code></h4>
+<ul>
+<li>对应表：<code>metric_def</code></li>
+<li>职责：定义指标元信息（阈值、数据类型、支持的分析类型等）。</li>
+<li>关键方法：
+<ul>
+<li><code>getAnalysisTypeList()</code>：把 <code>analysis_types</code> 拆成列表。</li>
+<li><code>supportsAnalysisType(type)</code>：判断指标是否支持该分析类型。</li>
+</ul>
+</li>
+</ul>
+<h4 id="entitymetricsourcemapjava"><code>entity/MetricSourceMap.java</code></h4>
+<ul>
+<li>对应表：<code>metric_source_map</code></li>
+<li>职责：定义“某指标 + 某来源”的取数规则（表名、JSON 路径、转换表达式等）。</li>
+<li>关键方法：
+<ul>
+<li><code>isWholeTaleStat()</code>：<code>field_path='*'</code> 表示整表统计（用于全面性）。</li>
+<li><code>getStockCodeExpression()</code> / <code>getTimeExpression()</code>：获取用于拼 SQL 的表达式（若未配置则回退默认字段）。</li>
+</ul>
+</li>
+</ul>
+<h4 id="entityanalysistaskjava"><code>entity/AnalysisTask.java</code></h4>
+<ul>
+<li>对应表：<code>analysis_task</code></li>
+<li>职责：记录每次分析执行过程与结果。</li>
+<li>关键方法：
+<ul>
+<li><code>markRunning()</code> / <code>markSuccess(summary)</code> / <code>markFailed(error)</code>：更新状态与时间戳。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="89-repository-%E5%B1%82%E6%95%B0%E6%8D%AE%E5%BA%93%E8%AE%BF%E9%97%AE">8.9 Repository 层（数据库访问）</h3>
+<h4 id="repositorymetricdefrepositoryjava"><code>repository/MetricDefRepository.java</code></h4>
+<ul>
+<li>职责：查询指标定义。</li>
+<li>关键方法：
+<ul>
+<li><code>findActiveByCode(metricCode)</code>：查启用指标。</li>
+<li><code>findAllActive()</code>：查全部启用指标。</li>
+<li><code>findByAnalysisType(analysisType)</code>：按支持类型筛选。</li>
+</ul>
+</li>
+</ul>
+<h4 id="repositorymetricsourcemaprepositoryjava"><code>repository/MetricSourceMapRepository.java</code></h4>
+<ul>
+<li>职责：查询来源映射。</li>
+<li>关键方法：
+<ul>
+<li><code>findByMetricCodeAndSources(metricCode, sources)</code>：查指定指标、指定来源的映射（按 priority 降序）。</li>
+<li><code>findSourceCodesByMetricCode(metricCode)</code>：查该指标启用的所有来源 code。</li>
+</ul>
+</li>
+</ul>
+<h4 id="repositoryanalysistaskrepositoryjava"><code>repository/AnalysisTaskRepository.java</code></h4>
+<ul>
+<li>职责：查询/保存分析任务。</li>
+<li>关键方法：
+<ul>
+<li><code>findByStatusOrderByCreatedAtDesc(status)</code>：按状态查。</li>
+<li><code>findRecentTasks(since)</code>：查最近任务。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h3 id="810-%E9%85%8D%E7%BD%AE%E4%B8%8E%E8%84%9A%E6%9C%AC">8.10 配置与脚本</h3>
+<h4 id="srcmainresourcesapplicationyml"><code>src/main/resources/application.yml</code></h4>
+<ul>
+<li>职责：Spring Boot 配置。</li>
+<li>关键配置：
+<ul>
+<li><code>spring.datasource.*</code>：MySQL 连接。</li>
+<li><code>spring.jpa.*</code>：JPA 行为（本项目 <code>ddl-auto: none</code>，不自动建表）。</li>
+<li><code>logging.level.*</code>：日志级别。</li>
+</ul>
+</li>
+</ul>
+<h4 id="srcmainresourcesdbinitsql"><code>src/main/resources/db/init.sql</code></h4>
+<ul>
+<li>职责：初始化数据库与示例数据。</li>
+<li>内容：
+<ul>
+<li>创建库 <code>umr_demo</code></li>
+<li>创建表 <code>metric_def / metric_source_map / analysis_task / quote / longhu</code></li>
+<li>插入示例指标与来源映射</li>
+<li>插入示例数据（用于准确性/时效性演示）</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="9-%E6%89%A9%E5%B1%95%E6%8C%87%E5%8D%97">9. 扩展指南</h2>
+<h3 id="91-%E6%96%B0%E5%A2%9E%E7%AB%9E%E5%93%81%E6%BA%90%E4%B8%8D%E6%94%B9%E4%BB%A3%E7%A0%81">9.1 新增竞品源（不改代码）</h3>
+<p>只需在 <code>metric_source_map</code> 插入一条配置：</p>
+<pre class="hljs"><code><div><span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">INTO</span> metric_source_map (metric_code, source_code, source_name, table_name, field_path, code_transform, time_transform, <span class="hljs-keyword">priority</span>)
+<span class="hljs-keyword">VALUES</span> (<span class="hljs-string">'price_high'</span>, <span class="hljs-string">'webull'</span>, <span class="hljs-string">'Webull'</span>, <span class="hljs-string">'quote'</span>, <span class="hljs-string">'$.high'</span>, <span class="hljs-literal">NULL</span>, <span class="hljs-literal">NULL</span>, <span class="hljs-number">60</span>);
+</div></code></pre>
+<h3 id="92-%E6%96%B0%E5%A2%9E%E6%8C%87%E6%A0%87%E4%B8%8D%E6%94%B9%E4%BB%A3%E7%A0%81">9.2 新增指标（不改代码）</h3>
+<ol>
+<li><code>metric_def</code> 增加指标定义（阈值/数据类型/支持类型）。</li>
+<li><code>metric_source_map</code> 为每个来源补全表名与 JSON 路径。</li>
+</ol>
+<h3 id="93-%E6%96%B0%E5%A2%9E%E5%88%86%E6%9E%90%E7%B1%BB%E5%9E%8B%E9%9C%80%E8%A6%81%E6%94%B9%E4%BB%A3%E7%A0%81">9.3 新增分析类型（需要改代码）</h3>
+<ol>
+<li>在 <code>AnalysisType</code> 增加一个 enum 值。</li>
+<li>新增一个策略类 <code>XxxSqlStrategy implements SqlBuildStrategy</code>，并用 <code>@Component</code> 标注。</li>
+<li>不需要改 <code>SqlBuilderService</code>：启动时会自动注册策略。</li>
+</ol>
+<hr>
+<h2 id="10-%E6%8A%80%E6%9C%AF%E6%A0%88%E4%B8%8E%E4%BE%9D%E8%B5%96">10. 技术栈与依赖</h2>
+<ul>
+<li>JDK 8</li>
+<li>Spring Boot 2.7.x</li>
+<li>MySQL 8.0（用到了 JSON 函数如 <code>JSON_EXTRACT/JSON_LENGTH</code>）</li>
+<li>Spring Data JPA</li>
+<li>Lombok（简化 DTO/Entity 的 getter/setter）</li>
+<li>FastJSON（任务记录中保存 sources/summary 的 JSON 字符串）</li>
+</ul>
+<p><code>pom.xml</code> 主要依赖：</p>
+<ul>
+<li><code>spring-boot-starter-web</code></li>
+<li><code>spring-boot-starter-data-jpa</code></li>
+<li><code>mysql-connector-java</code></li>
+<li><code>fastjson</code></li>
+<li><code>commons-lang3</code></li>
+</ul>
+
+</body>
+<script type="text/javascript" src="http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+<script type="text/x-mathjax-config"> MathJax.Hub.Config({ tex2jax: {inlineMath: [['$', '$']]}, messageStyle: "none" });</script>
+</html>
